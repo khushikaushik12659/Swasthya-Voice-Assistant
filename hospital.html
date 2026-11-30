@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swasthya - Hospital Support</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="hospital-page">
+
+  <header class="hospital-header">
+    <h1> Hospital Support</h1>
+    <p>Find medical facilities and healthcare services near you.</p>
+  </header>
+
+  <button class="back-btn" onclick="location.href='index.html'">
+    ← Back to Home
+  </button>
+
+  <h2 class="hospital-heading">Explore Hospital Services</h2>
+  <p class="hospital-subtitle">Choose a service to find the help you need.</p>
+
+  <div class="services">
+
+    <div class="service-card hospital-green">
+      <h3> Government Hospitals</h3>
+      <p>Find government hospitals and public healthcare facilities.</p>
+      <button onclick="searchHospital('government hospitals')">Explore</button>
+    </div>
+
+    <div class="service-card hospital-peach">
+      <h3> Private Hospitals</h3>
+      <p>Search for private hospitals and medical centres.</p>
+      <button onclick="searchHospital('private hospitals')">Explore</button>
+    </div>
+
+    <div class="service-card hospital-yellow">
+      <h3> Emergency Services</h3>
+      <p>Get information about emergency medical assistance.</p>
+      <button onclick="location.href='emergency.html'">Get Help</button>
+    </div>
+      <div class="service-card hospital-blue">
+  <h3>📍 Nearby Hospitals</h3>
+  <p>Find hospitals near your current location.</p>
+  <button onclick="findNearbyHospitals()">
+    Use My Current Location
+  </button>
+    </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

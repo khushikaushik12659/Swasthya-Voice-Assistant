@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swasthya - Emergency Support</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body.emergency-page {
+      background: #fff5ef;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .emergency-header {
+      background: linear-gradient(120deg, #b83245, #ed7880);
+      color: white;
+      text-align: center;
+      padding: 28px;
+      border-radius: 18px;
+      margin-bottom: 25px;
+    }
+
+    .emergency-header h1,
+    .emergency-header p {
+      color: white;
+    }
+
+    .emergency-page .back-btn {
+      background: #b83245;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .emergency-page h2 {
+      color: #9d293b;
+      text-align: center;
+    }
+
+    .emergency-page .services {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .emergency-page .service-card {
+      flex: 1 1 220px;
+      max-width: 320px;
+      border-radius: 18px;
+      padding: 22px;
+      border: 1px solid #f0d5ce;
+    }
+
+    .emergency-red { background: #ffe0df; }
+    .emergency-peach { background: #ffe8d8; }
+    .emergency-yellow { background: #fff0c2; }
+    .emergency-pink { background: #f9dfe9; }
+
+    .emergency-page .service-card button,
+    .emergency-page .call-link {
+      display: inline-block;
+      background: #b83245;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .emergency-page .service-card button:hover,
+    .emergency-page .call-link:hover {
+      background: #8f2032;
+    }
+
+    .emergency-note {
+      background: white;
+      border-left: 5px solid #d64c5c;
+      padding: 16px;
+      border-radius: 10px;
+      margin-top: 25px;
+      line-height: 1.6;
+    }
+
+    .emergency-language {
+      text-align: center;
+      margin: 20px;
+    }
+  </style>
+</head>
+
+<body class="emergency-page">
+
+  <header class="emergency-header">
+    <h1 id="pageTitle">🚨 Emergency Support</h1>
+    <p id="pageSubtitle">Quick access to emergency contact information and basic safety guidance.</p>
+  </header>
+
+  <button class="back-btn" onclick="location.href='index.html'" id="backBtn">
+    ← Back to Home
+  </button>
+
+  <div class="emergency-language">
+    <label for="language">Select Language / भाषा चुनें</label>
+    <select id="language" onchange="changeLanguage()">
+      <option value="en-IN">English</option>
+      <option value="hi-IN">Hindi</option>
+    </select>
+  </div>
+
+  <h2 id="servicesTitle">Emergency Help Services</h2>
+
+  <div class="services">
+
+    <div class="service-card emergency-red">
+      <h3 id="emergencyTitle">Emergency Helpline</h3>
+      <p id="emergencyText">For urgent help in India, call the emergency helpline.</p>
+      <a class="call-link" href="tel:112" id="call112">Call 112</a>
+    </div>
+
+    <div class="service-card emergency-peach">
+      <h3 id="ambulanceTitle"> Ambulance Assistance</h3>
+      <p id="ambulanceText">For ambulance assistance, you can try the 108 service where available.</p>
+      <a class="call-link" href="tel:108" id="call108">Call 108</a>
+    </div>
+
+    <div class="service-card emergency-yellow">
+      <h3 id="firstAidTitle"> Basic First Aid</h3>
+      <p id="firstAidText">Learn a few basic safety steps while waiting for medical help.</p>
+      <button onclick="speakEmergency('firstaid')" id="firstAidButton">Read Aloud</button>
+    </div>
+
+    <div class="service-card emergency-pink">
+      <h3 id="safetyTitle"> Emergency Safety Tips</h3>
+      <p id="safetyText">Know what to do and how to ask for help during an emergency.</p>
+      <button onclick="speakEmergency('safety')" id="safetyButton">Read Aloud</button>
+    </div>
+
+  </div>
+
+  <div class="emergency-note">
+    <h3 id="noteTitle">Important Safety Note</h3>
+    <p id="noteText">
+      This page provides general health information. It is not a substitute for professional medical care. In an emergency, contact emergency services immediately and follow the instructions given by trained responders.
+    </p>
+  </div>
+
+  <script>
+    const translations = {
+      "en-IN": {
+        pageTitle: " Emergency Support",
+        pageSubtitle: "Quick access to emergency contact information and basic safety guidance.",
+        backBtn: "← Back to Home",
+        servicesTitle: "Emergency Help Services",
+        emergencyTitle: " Emergency Helpline",
+        emergencyText: "For urgent help in India, call the emergency helpline.",
+        call112: "Call 112",
+        ambulanceTitle: " Ambulance Assistance",
+        ambulanceText: "For ambulance assistance, you can try the 108 service where available.",
+        call108: "Call 108",
+        firstAidTitle: " Basic First Aid",
+        firstAidText: "Learn a few basic safety steps while waiting for medical help.",
+        firstAidButton: "Read Aloud",
+        safetyTitle: " Emergency Safety Tips",
+        safetyText: "Know what to do and how to ask for help during an emergency.",
+        safetyButton: "Read Aloud",
+        noteTitle: " Important Safety Note",
+        noteText: "This page provides general health information. It is not a substitute for professional medical care. In an emergency, contact emergency services immediately and follow the instructions given by trained responders."
+      },
+
+      "hi-IN": {
+        pageTitle: " आपातकालीन सहायता",
+        pageSubtitle: "आपातकालीन संपर्क जानकारी और सुरक्षा संबंधी सुझाव यहाँ प्राप्त करें।",
+        backBtn: "← मुख्य पृष्ठ पर वापस जाएँ",
+        servicesTitle: "आपातकालीन सहायता सेवाएँ",
+        emergencyTitle: " आपातकालीन हेल्पलाइन",
+        emergencyText: "भारत में तुरंत सहायता के लिए आपातकालीन हेल्पलाइन पर कॉल करें।",
+        call112: "112 पर कॉल करें",
+        ambulanceTitle: " एम्बुलेंस सहायता",
+        ambulanceText: "एम्बुलेंस सहायता के लिए उपलब्ध होने पर 108 सेवा का उपयोग करें।",
+        call108: "108 पर कॉल करें",
+        firstAidTitle: " प्राथमिक उपचार",
+        firstAidText: "चिकित्सा सहायता आने तक कुछ जरूरी सुरक्षा उपाय जानें।",
+        firstAidButton: "आवाज़ में सुनें",
+        safetyTitle: " आपातकालीन सुरक्षा सुझाव",
+        safetyText: "जानें कि आपातकाल में क्या करना है और सहायता कैसे माँगनी है।",
+        safetyButton: "आवाज़ में सुनें",
+        noteTitle: " जरूरी सुरक्षा सूचना",
+        noteText: "यह पेज सामान्य स्वास्थ्य जानकारी प्रदान करता है। यह डॉक्टर की सलाह का विकल्प नहीं है। आपातकाल में तुरंत आपातकालीन सेवाओं से संपर्क करें और प्रशिक्षित सहायता कर्मियों के निर्देशों का पालन करें।"
+      }
+    };
+
+    function changeLanguage() {
+      const language = document.getElementById("language").value;
+      const words = translations[language];
+
+      for (const id in words) {
+        document.getElementById(id).textContent = words[id];
+      }
+
+      document.documentElement.lang = language;
+      window.speechSynthesis.cancel();
+    }
+
+    function speakEmergency(topic) {
+      const language = document.getElementById("language").value;
+
+      const messages = {
+        firstaid: {
+          "en-IN": "Basic first aid: Stay calm and call for medical help. Make sure the area is safe. Do not move a seriously injured person unless they are in immediate danger. If someone is unconscious, do not give them food or water. Follow the emergency operator's instructions.",
+          "hi-IN": "प्राथमिक सहायता: शांत रहें और चिकित्सा सहायता बुलाएं। पहले आसपास की जगह सुरक्षित देखें। गंभीर रूप से घायल व्यक्ति को तब तक न हिलाएं जब तक वहां रहना खतरनाक न हो। बेहोश व्यक्ति को खाना या पानी न दें। आपातकालीन सेवा के निर्देशों का पालन करें।"
+        },
+        safety: {
+          "en-IN": "Emergency safety tips: Keep your phone available. Share your location with emergency responders. Give clear information about the situation. Do not crowd around the person who needs help. Follow instructions from trained responders.",
+          "hi-IN": "आपातकालीन सुरक्षा सुझाव: अपना फोन पास रखें। आपातकालीन सेवा को अपनी लोकेशन बताएं। स्थिति की सही जानकारी दें। मदद की जरूरत वाले व्यक्ति के आसपास भीड़ न लगाएं। प्रशिक्षित सहायता कर्मियों के निर्देशों का पालन करें।"
+        }
+      };
+
+      speak(messages[topic][language]);
+    }
+  </script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

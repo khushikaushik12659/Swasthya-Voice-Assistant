@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swasthya Voice Assistant</title>
+</head>
+<body style="font-family: Arial; text-align: center; padding: 30px;">
+  <h1>Swasthya Voice Assistant</h1>
+  <p>Select Your Language / अपनी भाषा चुनें</p>
+
+<select id="language">
+  <option value="hi-IN">Hindi</option>
+  <option value="en-IN">English</option>
+</select>
+
+<br><br>
+  <button id="speakBtn" style="font-size: 22px; padding: 15px 30px;">🎤 Speak</button>
+  <p id="statusEl">Press the button and tell your problem.</p>
+  <h3>You said:</h3>
+  <p id="resultEl"></p>
+  <p id="alertEl" style="color: red; font-weight: bold; font-size: 20px;"></p>
+
+  <script>
+    const btn = document.getElementById("speakBtn");
+    const statusEl = document.getElementById("statusEl");
+    const resultEl = document.getElementById("resultEl");
+    const alertEl = document.getElementById("alertEl");
+
+    // Danger words (Hindi, Roman Hindi, English). You can add more later.
+    const dangerWords = [
+      "सीने में दर्द", "सांस नहीं", "सांस लेने में तकलीफ", "बेहोश",
+      "खून बहुत", "दौरा", "ज़हर", "जहर", "लकवा",
+      "seene mein dard", "saans nahi", "behosh",
+      "chest pain", "can't breathe", "cannot breathe", "breathing problem",
+      "unconscious", "heavy bleeding", "seizure", "stroke", "poison"
+    ];
+
+    function isEmergency(text) {
+      const t = text.toLowerCase();
+      return dangerWords.some(word => t.includes(word));
+    }
+
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SR) {
+      statusEl.textContent = "Please open this page in Google Chrome.";
+    } else {
+      const recognition = new SR();
+      recognition.lang = document.getElementById("language").value;
+      btn.onclick = () => {
+        alertEl.textContent = "";
+        statusEl.textContent = "Listening...";
+        recognition.start();
+      };
+
+      recognition.onresult = (event) => {
+        const text = event.results[0][0].transcript;
+        resultEl.textContent = text;
+        statusEl.textContent = "Done. Press the button to speak again.";
+
+        if (isEmergency(text)) {
+            const msg = "Yeh aapatkal ho sakta hai. Kripya turant 112 par sampark karein ya ambulance sahayata ke liye 108 par call karein.";
+          alertEl.textContent = "⚠️ " + msg;
+          speak(msg);
+          return;   // stop here, do not go further
+        }
+
+        const answer = "Namaste! Main Swasthya Voice Assistant hoon. Main aapki basic health information mein madad kar sakta hoon.";
+
+        speak(answer);
+    };
+    
+
+      recognition.onerror = () => {
+        statusEl.textContent = "Could not hear you. Please try again.";
+      };
+    }
+
+    function speak(text) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = document.getElementById("language").value;
+      speechSynthesis.speak(u);
+    }
+  </script>
+</body>
+</html>

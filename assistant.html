@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swasthya Voice Assistant</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #f3f0ff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .assistant-box {
+      max-width: 600px;
+      margin: 35px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px #00000015;
+    }
+
+    .assistant-box h1 {
+      color: #5145a8;
+    }
+
+    .assistant-box button {
+      background: #5145a8;
+      color: white;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #result {
+      background: #eeeaff;
+      padding: 18px;
+      border-radius: 12px;
+      margin-top: 20px;
+      min-height: 50px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button onclick="location.href='index.html'">← Back to Home</button>
+
+  <div class="assistant-box">
+    <h1>🎙️ Swasthya Voice Assistant</h1>
+    <p>Select your language and speak your health-related question.</p>
+
+    <select id="language">
+      <option value="en-IN">English</option>
+      <option value="hi-IN">Hindi</option>
+    </select>
+
+    <br>
+
+    <button onclick="startListening()">🎤 Start Speaking</button>
+
+    <p id="status">Click the microphone to speak.</p>
+
+    <div id="result">Your response will appear here.</div>
+  </div>
+
+  <script>
+    function startListening() {
+      const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        document.getElementById("status").innerText =
+          "Speech recognition is not supported. Please try Chrome.";
+        return;
+      }
+
+      const recognition = new SpeechRecognition();
+      const language = document.getElementById("language").value;
+
+      recognition.lang = language;
+      recognition.start();
+
+      document.getElementById("status").innerText = "Listening...";
+
+      recognition.onresult = function(event) {
+        const question = event.results[0][0].transcript.toLowerCase();
+
+        document.getElementById("result").innerText =
+          "You said: " + question;
+
+        let answer;
+
+        if (question.includes("fever") || question.includes("bukhar")) {
+          answer = language === "hi-IN"
+            ? "बुखार के कई कारण हो सकते हैं। अपने माता-पिता या किसी भरोसेमंद बड़े को बताएं और डॉक्टर से सलाह लें।"
+            : "Fever can have different causes. Tell a trusted adult and consult a qualified doctor.";
+        }
+        else if (question.includes("cold") || question.includes("cough") ||
+                 question.includes("sardi") || question.includes("khansi")) {
+          answer = language === "hi-IN"
+            ? "सर्दी और खांसी के कई कारण हो सकते हैं। आराम करें और जरूरत पड़ने पर डॉक्टर से सलाह लें।"
+            : "Cold and cough can have different causes. Rest and consult a doctor if needed.";
+        }
+        else if (question.includes("headache") || question.includes("sir dard")) {
+          answer = language === "hi-IN"
+            ? "सिरदर्द के कई कारण हो सकते हैं। किसी भरोसेमंद बड़े को बताएं और जरूरत पड़ने पर डॉक्टर से सलाह लें।"
+            : "Headaches can have different causes. Tell a trusted adult and seek medical advice if needed.";
+        }
+        else {
+          answer = language === "hi-IN"
+            ? "मैं इस सवाल का सही जवाब नहीं दे सकती। कृपया किसी योग्य डॉक्टर से सलाह लें।"
+            : "I cannot provide a reliable answer to this question. Please consult a qualified doctor.";
+        }
+
+        document.getElementById("result").innerText =
+          "You said: " + question + "\n\nSwasthya: " + answer;
+
+        const speech = new SpeechSynthesisUtterance(answer);
+        speech.lang = language;
+        window.speechSynthesis.speak(speech);
+      };
+
+      recognition.onerror = function() {
+        document.getElementById("status").innerText =
+          "Microphone error. Please allow microphone access and try again.";
+      };
+
+      recognition.onend = function() {
+        document.getElementById("status").innerText = "Listening finished.";
+      };
+    }
+  </script>
+
+</body>
+</html>

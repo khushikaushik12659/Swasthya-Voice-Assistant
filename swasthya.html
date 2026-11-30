@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swasthya - Health Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="main-header">
+    <h1> Swasthya Health Library</h1>
+    <p>Learn about common diseases and take care of your health.</p>
+  </header>
+
+  <button onclick="location.href='index.html'">← Back to Home</button>
+
+  <section class="health-intro">
+    <h2>Health Information</h2>
+    <p>
+      Here you can find simple information about common diseases,
+      their symptoms, causes and prevention. This information is
+      useful for children as well as adults.
+    </p>
+  </section>
+<p>Select Language / भाषा चुनें</p>
+
+<select id="language" onchange="changeHealthLanguage()">
+  <option value="en-IN">English</option>
+  <option value="hi-IN">Hindi</option>
+</select>
+  <h2>Common Health Problems</h2>
+  <div class="services">
+
+    <div class="service-card health-card card-peach">
+      <h3> Fever</h3>
+      <p>Fever is a rise in body temperature. It can happen due to infections and other illnesses.</p>
+      <button onclick="showDisease('fever')">Read More</button>
+    </div>
+
+    <div class="service-card health-card card-yellow">
+      <h3> Common Cold</h3>
+      <p>A common infection that affects the nose and throat. It may cause sneezing and a runny nose.</p>
+      <button onclick="showDisease('cold')">Read More</button>
+    </div>
+
+    <div class="service-card health-card card-blue">
+      <h3> Cough</h3>
+      <p>Coughing is a natural response that helps clear the throat and airways.</p>
+      <button onclick="showDisease('cough')">Read More</button>
+    </div>
+
+    <div class="service-card health-card card-purple">
+      <h3> Headache</h3>
+      <p>Headache means pain or discomfort in the head. It can have different causes.</p>
+      <button onclick="showDisease('headache')">Read More</button>
+    </div>
+
+    <div class="service-card health-card card-green">
+      <h3> Sore Throat</h3>
+      <p>A sore throat can cause pain, dryness or difficulty while swallowing.</p>
+      <button onclick="showDisease('throat')">Read More</button>
+    </div>
+
+  </div>
+
+  <h2>Digestive Problems</h2>
+  <div class="services">
+
+    <div class="service-card health-card card-yellow">
+      <h3> Acidity</h3>
+      <p>Acidity may cause a burning feeling in the chest or upper stomach.</p>
+      <button onclick="showDisease('acidity')">Read More</button>
+    </div>
+
+    <div class="service-card health-card card-peach">
+      <h3>Stomach Pain</h3>
+      <p>Stomach pain can happen due to indigestion, infections or other problems.</p>
+      <button onclick="showDisease('stomach')">Read More</button>
+    </div>
+
+    <div class="service-card health-card card-blue">
+      <h3>Constipation</h3>
+      <p>Constipation makes passing stool difficult or less frequent than usual.</p>
+      <button onclick="showDisease('constipation')">Read More</button>
+    </div>
+
+    <div class="service-card health-card card-purple">
+      <h3>Diarrhoea</h3>
+      <p>Diarrhoea causes frequent loose or watery stools and can lead to dehydration.</p>
+      <button onclick="showDisease('diarrhoea')">Read More</button>
+    </div>
+
+  </div>
+
+  <h2>Breathing Problems</h2>
+  <div class="services">
+
+    <div class="service-card health-card card-blue">
+      <h3> Asthma</h3>
+      <p>Asthma affects the airways and may cause wheezing, coughing and breathing difficulty.</p>
+      <button onclick="showDisease('asthma')">Read More</button>
+    </div>
+
+    <div class="service-card health-card card-green">
+      <h3>Allergy</h3>
+      <p>An allergy happens when the body reacts to something that is usually harmless.</p>
+      <button onclick="showDisease('allergy')">Read More</button>
+    </div>
+
+  </div>
+
+  <h2>Long-term Health Conditions</h2>
+  <div class="services">
+
+    <div class="service-card health-card card-purple">
+      <h3>Diabetes</h3>
+      <p>Diabetes is a condition in which blood sugar levels remain higher than normal.</p>
+      <button onclick="showDisease('diabetes')">Read More</button>
+    </div>
+
+    <div class="service-card health-card card-peach">
+      <h3>High Blood Pressure</h3>
+      <p>It happens when the pressure of blood against artery walls stays too high.</p>
+      <button onclick="showDisease('bp')">Read More</button>
+    </div>
+
+    <div class="service-card health-card card-yellow">
+      <h3>Anaemia</h3>
+      <p>Anaemia occurs when the body does not have enough healthy red blood cells or haemoglobin.</p>
+      <button onclick="showDisease('anaemia')">Read More</button>
+    </div>
+
+  </div>
+
+  <h2>Infectious Diseases</h2>
+  <div class="services">
+
+    <div class="service-card health-card card-peach">
+      <h3> Dengue</h3>
+      <p>Dengue is a viral infection spread through infected mosquitoes.</p>
+      <button onclick="showDisease('dengue')">Read More</button>
+    </div>
+
+    <div class="service-card health-card card-blue">
+      <h3>Malaria</h3>
+      <p>Malaria is an infection spread through the bite of infected mosquitoes.</p>
+      <button onclick="showDisease('malaria')">Read More</button>
+    </div>
+
+    <div class="service-card health-card card-purple">
+      <h3>Chickenpox</h3>
+      <p>Chickenpox is a contagious infection that commonly causes an itchy rash.</p>
+      <button onclick="showDisease('chickenpox')">Read More</button>
+    </div>
+
+  </div>
+
+  <div id="diseaseDetails"></div>
+  <script src="script.js"></script>
+
+</body>
+</html>
